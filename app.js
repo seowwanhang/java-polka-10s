@@ -13,6 +13,7 @@
       description:
         'Stealth matte carbon frame punctuated by confetti-bright gold, teal, magenta, and coral polka dots across the main tube, rear stays, and fork.',
       image: 'assets/BLACK.jpeg',
+      studioImage: 'assets/BLACK1.jpeg',
       swatchBg: 'radial-gradient(circle at 30% 30%, #3a3d45, #141518 70%)',
       accent: '#d4a62a'
     },
@@ -25,6 +26,7 @@
       description:
         'Clean pearl-white carbon chassis accented with vivid multi-hue polka dots and a bold magenta JAVA emblem for maximum road visibility.',
       image: 'assets/WHITE.jpeg',
+      studioImage: 'assets/WHITE1.jpeg',
       swatchBg: 'radial-gradient(circle at 30% 30%, #ffffff, #e2e4e8 80%)',
       accent: '#d9286f'
     },
@@ -37,6 +39,7 @@
       description:
         'Classic racing crimson carbon finish dressed with high-contrast white polka dots along the top tube, stays, and carbon fork blades.',
       image: 'assets/RED.jpeg',
+      studioImage: 'assets/RED1.jpeg',
       swatchBg: 'radial-gradient(circle at 30% 30%, #dc2626, #991b1b 75%)',
       accent: '#c81e1e'
     },
@@ -49,6 +52,7 @@
       description:
         'Breezy tropical turquoise rear stays blending smoothly into luminous sky-blue up front, finished with clean white polka accents.',
       image: 'assets/BLUE.jpeg',
+      studioImage: 'assets/BLUE1.jpeg',
       swatchBg: 'linear-gradient(135deg, #25c2c9 0%, #8ad7f5 100%)',
       accent: '#189ab4'
     },
@@ -61,6 +65,7 @@
       description:
         'Expressive two-tone fade transitioning from soft rose pink through the rear triangle into vibrant lilac purple across the carbon fork.',
       image: 'assets/PURPLE.jpeg',
+      studioImage: 'assets/PURPLE1.jpeg',
       swatchBg: 'linear-gradient(135deg, #f48cc1 0%, #9b7bf0 100%)',
       accent: '#835de3'
     },
@@ -73,6 +78,7 @@
       description:
         'Bespoke two-tone metallic champagne-bronze lower structure fading into gloss piano black along the top tube, accented with white polka dots.',
       image: 'assets/CHAMP_BROWN.jpeg',
+      studioImage: 'assets/CHAM_BROWN1.jpeg',
       swatchBg: 'linear-gradient(135deg, #1b1b1e 35%, #c99d88 75%, #e5c6b6 100%)',
       accent: '#b6866e'
     }
@@ -417,7 +423,7 @@
     COLORWAYS.forEach((c, idx) => {
       // Stage stacked images for smooth crossfade
       const img = document.createElement('img');
-      img.src = c.image;
+      img.src = c.studioImage;
       img.alt = `20 inch JAVA POLKA 10S Carbon Folding Bike in ${c.name} — Decal by Joe Graphic Malaysia`;
       img.className = 'stage-image' + (idx === 0 ? ' is-active' : '');
       img.dataset.colorId = c.id;
@@ -478,7 +484,7 @@
     });
 
     document.getElementById('stage-zoom-btn').addEventListener('click', () => {
-      openLightbox(COLORWAYS[activeColorIndex]);
+      openLightbox(COLORWAYS[activeColorIndex], true);
     });
 
     // Keyboard navigation when not typing in form fields
@@ -500,9 +506,9 @@
   function updateCompareImages() {
     const cA = COLORWAYS.find((c) => c.id === compareSelectA.value) || COLORWAYS[0];
     const cB = COLORWAYS.find((c) => c.id === compareSelectB.value) || COLORWAYS[5];
-    compareImgA.src = cA.image;
+    compareImgA.src = cA.studioImage;
     compareImgA.alt = `JAVA POLKA 10S in ${cA.name}`;
-    compareImgB.src = cB.image;
+    compareImgB.src = cB.studioImage;
     compareImgB.alt = `JAVA POLKA 10S in ${cB.name}`;
   }
 
@@ -836,8 +842,12 @@
     });
   }
 
-  function openLightbox(colorway) {
-    lightboxImg.src = colorway.image;
+  function openLightbox(colorway, useStudio = false) {
+    const lightboxStageEl = lightbox.querySelector('.lightbox-stage');
+    if (lightboxStageEl) {
+      lightboxStageEl.classList.toggle('is-studio', Boolean(useStudio));
+    }
+    lightboxImg.src = useStudio ? colorway.studioImage : colorway.image;
     lightboxImg.alt = `Full resolution view of 20 inch JAVA POLKA 10S in ${colorway.name}`;
     lightboxTitle.textContent = colorway.name;
     lightboxSubtitle.textContent = `${colorway.tagline} · Decal by Joe Graphic Malaysia`;
