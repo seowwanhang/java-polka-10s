@@ -479,7 +479,7 @@ a {
   width: 100%;
   max-width: 960px;
   margin-inline: auto;
-  aspect-ratio: 1024 / 895;
+  aspect-ratio: 1024 / 901;
 }
 
 .stage-image {
@@ -639,7 +639,7 @@ a {
 
 .compare-img-wrap {
   position: relative;
-  aspect-ratio: 1024 / 895;
+  aspect-ratio: 1024 / 901;
   width: 100%;
   display: flex;
   align-items: center;
@@ -780,7 +780,7 @@ a {
 .anatomy-stage {
   position: relative;
   width: 100%;
-  aspect-ratio: 1024 / 895;
+  aspect-ratio: 1024 / 901;
 }
 
 .anatomy-stage img {
@@ -1250,7 +1250,7 @@ a {
   padding: 0;
   background: radial-gradient(circle at 50% 42%, #e2e2e2 0%, #cfcfcf 100%);
   cursor: pointer;
-  aspect-ratio: 1024 / 895;
+  aspect-ratio: 1024 / 901;
   width: 100%;
   overflow: hidden;
   position: relative;
@@ -1807,7 +1807,7 @@ a {
 .inquire-img-box {
   position: relative;
   background: radial-gradient(circle at 50% 42%, #e2e2e2 0%, #cfcfcf 100%);
-  aspect-ratio: 1024 / 895;
+  aspect-ratio: 1024 / 901;
 }
 
 .inquire-img-box img {
