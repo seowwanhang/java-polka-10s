@@ -126,6 +126,17 @@ a {
   font-variant-numeric: tabular-nums;
 }
 
+/* WHITE1 Bicycle Polka-Dot Palette for JAVA POLKA Display Words */
+.polka-word {
+  display: inline;
+}
+
+.pk-1 { color: #c9225e; }
+.pk-2 { color: #1b9db5; }
+.pk-3 { color: #d89b0e; }
+.pk-4 { color: #8c3ca2; }
+.pk-5 { color: #cf263b; }
+
 .section-header {
   display: flex;
   flex-wrap: wrap;
